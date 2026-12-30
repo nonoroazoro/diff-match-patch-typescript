@@ -1,0 +1,7 @@
+pre-commit:
+  commands:
+    eslint:
+      glob:
+        - "{src,tests}/*.{js,ts}"
+        - "{src,tests}/**/*.{js,ts}"
+      run: bun run eslint {staged_files}

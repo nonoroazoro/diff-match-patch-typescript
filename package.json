@@ -25,7 +25,6 @@
         "typescript"
     ],
     "scripts": {
-        "prepare": "husky",
         "prepack": "bun run build",
         "prebuild": "bun test && rm -rf dist coverage",
         "build": "bun run build:es && bun run build:lib && bun run build:types",
@@ -38,19 +37,13 @@
         "test:cov": "bun test --coverage",
         "upgradepackages": "bun update --latest"
     },
-    "lint-staged": {
-        "{src,tests}/**/*.{js,ts}": [
-            "eslint"
-        ]
-    },
     "devDependencies": {
         "@types/bun": "^1.4.5",
         "@typescript-eslint/eslint-plugin": "^8.79.0",
         "@typescript-eslint/parser": "^8.79.0",
         "eslint": "^9.39.5",
         "eslint-config-zoro": "^9.4.0",
-        "husky": "^9.1.7",
-        "lint-staged": "^17.7.1",
+        "lefthook": "^2.3.3",
         "typescript": "^6.0.3"
     },
     "files": [
