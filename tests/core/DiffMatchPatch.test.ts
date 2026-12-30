@@ -155,6 +155,12 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
             dmp.diff_linesToChars("a", "b")
         );
 
+        // Object.prototype property names without trailing newline.
+        expectEqual(
+            { chars1: "\x01\x02", chars2: "\x03\x02", lineArray: ["", "first\n", "__proto__", "second\n"] },
+            dmp.diff_linesToChars("first\n__proto__", "second\n__proto__")
+        );
+
         // More than 256 to reveal any 8-bit limitations.
         const n = 300;
         const lineList = [];

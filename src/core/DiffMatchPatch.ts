@@ -1006,7 +1006,7 @@ export class DiffMatchPatch
     public diff_linesToChars(text1: string, text2: string): { chars1: string; chars2: string; lineArray: string[]; }
     {
         const lineArray: string[] = []; // e.g. lineArray[4] == 'Hello\n'
-        const lineHash: Record<string, number> = {}; // e.g. lineHash['Hello\n'] == 4
+        const lineHash = new Map<string, number>(); // e.g. lineHash.get('Hello\n') == 4
 
         // '\x00' is a valid character, but various debuggers don't like it.
         // So we'll insert a junk entry to avoid generating a null character.
@@ -2086,14 +2086,14 @@ export class DiffMatchPatch
      * @private
      * @param {string} text String to encode.
      * @param {string[]} lineArray Array of unique strings.
-     * @param {Record<string, number>} lineHash Line-hash pairs.
+     * @param {Map<string, number>} lineHash Line-hash pairs.
      * @param {number} maxLines
      * @returns {string} Encoded string.
      */
     private diff_linesToCharsMunge_(
         text: string,
         lineArray: string[],
-        lineHash: Record<string, number>,
+        lineHash: Map<string, number>,
         maxLines: number
     ): string
     {
@@ -2114,9 +2114,10 @@ export class DiffMatchPatch
             }
             let line = text.substring(lineStart, lineEnd + 1);
 
-            if (Object.hasOwn(lineHash, line))
+            const existingLineIndex = lineHash.get(line);
+            if (existingLineIndex !== undefined)
             {
-                chars += String.fromCharCode(lineHash[line]);
+                chars += String.fromCharCode(existingLineIndex);
             }
             else
             {
@@ -2128,7 +2129,7 @@ export class DiffMatchPatch
                     lineEnd = text.length;
                 }
                 chars += String.fromCharCode(lineArrayLength);
-                lineHash[line] = lineArrayLength;
+                lineHash.set(line, lineArrayLength);
                 lineArray[lineArrayLength++] = line;
             }
             lineStart = lineEnd + 1;
