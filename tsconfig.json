@@ -3,7 +3,6 @@
         "rootDir": "src",
         "module": "ESNext",
         "target": "ESNext",
-        "moduleResolution": "Node",
         "allowUnreachableCode": true,
         "noImplicitAny": true,
         "noImplicitOverride": true,

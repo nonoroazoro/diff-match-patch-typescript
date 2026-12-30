@@ -252,7 +252,7 @@ export class DiffMatchPatch
         let changes = false;
         const equalities = []; // Stack of indices where equalities are found.
         let equalitiesLength = 0; // Keeping our own length var is faster in JS.
-        let lastEquality: null | string = null;
+        let lastEquality: string | null = null;
 
         // Always equal to diffs[equalities[equalitiesLength - 1]][1]
         let pointer = 0; // Index of current position.
@@ -473,7 +473,7 @@ export class DiffMatchPatch
         let changes = false;
         const equalities = []; // Stack of indices where equalities are found.
         let equalitiesLength = 0; // Keeping our own length var is faster in JS.
-        let lastEquality: null | string = null;
+        let lastEquality: string | null = null;
 
         // Always equal to diffs[equalities[equalitiesLength - 1]][1]
         let pointer = 0; // Index of current position.
