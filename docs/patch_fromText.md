@@ -20,11 +20,7 @@ import { DiffMatchPatch } from "diff-match-patch-typescript";
 
 const dmp = new DiffMatchPatch();
 
-const text = `@@ -1,11 +1,16 @@
- Hello
--World
-+TypeScript
-`;
+const text = "@@ -3,9 +3,14 @@\n llo \n-World\n+TypeScript\n";
 
 const patches = dmp.patch_fromText(text);
 // Array of PatchObject that can be applied with patch_apply

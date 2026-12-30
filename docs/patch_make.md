@@ -18,8 +18,8 @@ patch_make(a: string | Diff[], optB?: string | Diff[], optC?: string | Diff[]): 
 
 1. `patch_make(text1, text2)` - Compute patches from two texts.
 2. `patch_make(diffs)` - Compute patches from an array of diffs.
-3. `patch_make(text1, diffs)` - Compute patches from text1 and diffs.
-4. `patch_make(text1, text2, diffs)` - Compute patches from text1, text2, and diffs (preferred, fastest).
+3. `patch_make(text1, diffs)` - Compute patches from text1 and diffs (optimal).
+4. `patch_make(text1, text2, diffs)` - Deprecated; use `patch_make(text1, diffs)` instead (`text2` is unused).
 
 ## Example
 

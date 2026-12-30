@@ -24,7 +24,10 @@ const dmp = new DiffMatchPatch();
 const diffs = dmp.diff_main("Hello World", "Hello TypeScript");
 // [
 //   [DiffOperation.DIFF_EQUAL, "Hello "],
-//   [DiffOperation.DIFF_DELETE, "World"],
-//   [DiffOperation.DIFF_INSERT, "TypeScript"]
+//   [DiffOperation.DIFF_DELETE, "Wo"],
+//   [DiffOperation.DIFF_INSERT, "TypeSc"],
+//   [DiffOperation.DIFF_EQUAL, "r"],
+//   [DiffOperation.DIFF_DELETE, "ld"],
+//   [DiffOperation.DIFF_INSERT, "ipt"]
 // ]
 ```

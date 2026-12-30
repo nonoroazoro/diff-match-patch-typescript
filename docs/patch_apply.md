@@ -26,7 +26,7 @@ const [newText, results] = dmp.patch_apply(patches, "Hello World");
 // results: [true]
 
 // Apply to similar text
-const [newText2, results2] = dmp.patch_apply(patches, "Hello World!");
-// newText2: "Hello TypeScript!"
+const [newText2, results2] = dmp.patch_apply(patches, "Say Hello World");
+// newText2: "Say Hello TypeScript"
 // results2: [true]
 ```

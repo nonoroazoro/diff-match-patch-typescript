@@ -20,5 +20,5 @@ import { DiffMatchPatch } from "diff-match-patch-typescript";
 const dmp = new DiffMatchPatch();
 const diffs = dmp.diff_main("Hello World", "Hello TypeScript");
 const html = dmp.diff_prettyHtml(diffs);
-// <span>Hello </span><del style="background:#ffe6e6;">World</del><ins style="background:#e6ffe6;">TypeScript</ins>
+// <span>Hello </span><del style="background:#ffe6e6;">Wo</del><ins style="background:#e6ffe6;">TypeSc</ins><span>r</span><del style="background:#ffe6e6;">ld</del><ins style="background:#e6ffe6;">ipt</ins>
 ```

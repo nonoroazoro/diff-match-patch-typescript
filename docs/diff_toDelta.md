@@ -23,5 +23,5 @@ import { DiffMatchPatch } from "diff-match-patch-typescript";
 const dmp = new DiffMatchPatch();
 const diffs = dmp.diff_main("Hello World", "Hello TypeScript");
 const delta = dmp.diff_toDelta(diffs);
-// "=6\t-5\t+TypeScript"
+// "=6\t-2\t+TypeSc\t=1\t-2\t+ipt"
 ```
