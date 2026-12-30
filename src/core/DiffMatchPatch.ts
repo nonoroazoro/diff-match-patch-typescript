@@ -539,8 +539,7 @@ export class DiffMatchPatch
                             (lastEquality.length < this.diffEditCost / 2)
                             && (Number(preIns) + Number(preDel) + Number(postIns) + Number(postDel)) === 3
                         )
-                    )
-                )
+                    ))
                 {
                     // Duplicate record.
                     diffs.splice(
@@ -623,8 +622,7 @@ export class DiffMatchPatch
                                     && (
                                         diffs[pointer - countDelete - countInsert - 1][0]
                                         === DiffOperation.DIFF_EQUAL
-                                    )
-                                )
+                                    ))
                                 {
                                     diffs[pointer - countDelete - countInsert - 1][1]
                                         += textInsert.substring(0, commonlength);
@@ -1906,8 +1904,8 @@ export class DiffMatchPatch
         const maxD = Math.ceil((text1Length + text2Length) / 2);
         const vOffset = maxD;
         const vLength = 2 * maxD;
-        const v1 = new Array(vLength);
-        const v2 = new Array(vLength);
+        const v1 = new Array<number>(vLength);
+        const v2 = new Array<number>(vLength);
         // Setting all elements to -1 is faster in Chrome & Firefox than mixing
         // integers and undefined.
         for (let x = 0; x < vLength; x++)

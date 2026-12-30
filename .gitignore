@@ -1,10 +1,9 @@
-# Node files
+# Dependencies
 node_modules
 
 # OS junk files
 .DS_Store
 
 # Project specific stuff
-.cache-loader
 coverage
 dist

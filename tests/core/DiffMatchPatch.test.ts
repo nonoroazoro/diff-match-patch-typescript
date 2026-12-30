@@ -18,7 +18,7 @@
  * Ported by [xiaochao.k@gmail.com](https://github.com/nonoroazoro)
  */
 
-import { assert, beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "bun:test";
 
 import { DiffMatchPatch } from "../../src/core";
 import { DiffOperation } from "../../src/types";
@@ -232,7 +232,7 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
         // Null case.
         let diffs: Diff[] = [];
         dmp.diff_cleanupMerge(diffs);
-        expect([]).toStrictEqual(diffs);
+        expect(diffs).toStrictEqual([]);
 
         // No change case.
         diffs = [[DiffOperation.DIFF_EQUAL, "a"], [DiffOperation.DIFF_DELETE, "b"], [DiffOperation.DIFF_INSERT, "c"]];
@@ -315,7 +315,7 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
         // Null case.
         let diffs: Diff[] = [];
         dmp.diff_cleanupSemanticLossless(diffs);
-        expect([]).toStrictEqual(diffs);
+        expect(diffs).toStrictEqual([]);
 
         // Blank lines.
         diffs = [[DiffOperation.DIFF_EQUAL, "AAA\r\n\r\nBBB"], [DiffOperation.DIFF_INSERT, "\r\nDDD\r\n\r\nBBB"], [DiffOperation.DIFF_EQUAL, "\r\nEEE"]];
@@ -360,7 +360,7 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
         // Null case.
         let diffs: Diff[] = [];
         dmp.diff_cleanupSemantic(diffs);
-        expect([]).toStrictEqual(diffs);
+        expect(diffs).toStrictEqual([]);
 
         // No elimination #1.
         diffs = [[DiffOperation.DIFF_DELETE, "ab"], [DiffOperation.DIFF_INSERT, "cd"], [DiffOperation.DIFF_EQUAL, "12"], [DiffOperation.DIFF_DELETE, "e"]];
@@ -445,7 +445,7 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
         // Null case.
         let diffs: Diff[] = [];
         dmp.diff_cleanupEfficiency(diffs);
-        expect([]).toStrictEqual(diffs);
+        expect(diffs).toStrictEqual([]);
 
         // No elimination.
         diffs = [
@@ -541,40 +541,13 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
         expect(dmp.diff_fromDelta(text1, delta)).toStrictEqual(diffs);
 
         // Generates error (19 != 20).
-        try
-        {
-            dmp.diff_fromDelta(`${text1}x`, delta);
-            assert.fail("Should generates error (19 != 20)");
-        }
-        catch (e: unknown)
-        {
-            // Exception expected.
-            expect(e instanceof Error && e.message).toEqual("Delta length (19) does not equal source text length (20)");
-        }
+        _expectError(() => dmp.diff_fromDelta(`${text1}x`, delta), "Delta length (19) does not equal source text length (20)");
 
         // Generates error (19 != 18).
-        try
-        {
-            dmp.diff_fromDelta(text1.substring(1), delta);
-            assert.fail("Should generates error (19 != 18)");
-        }
-        catch (e: unknown)
-        {
-            // Exception expected.
-            expect(e instanceof Error && e.message).toEqual("Delta length (19) does not equal source text length (18)");
-        }
+        _expectError(() => dmp.diff_fromDelta(text1.substring(1), delta), "Delta length (19) does not equal source text length (18)");
 
         // Generates error (%c3%xy invalid Unicode).
-        try
-        {
-            dmp.diff_fromDelta("", "+%c3%xy");
-            assert.fail("Should generates error (%c3%xy invalid Unicode)");
-        }
-        catch (e: unknown)
-        {
-            // Exception expected.
-            expect(e instanceof Error && e.message).toEqual("Illegal escape in diff_fromDelta: %c3%xy");
-        }
+        _expectError(() => dmp.diff_fromDelta("", "+%c3%xy"), "Illegal escape in diff_fromDelta: %c3%xy");
 
         // Test deltas with special characters.
         diffs = [[DiffOperation.DIFF_EQUAL, "\u0680 \x00 \t %"], [DiffOperation.DIFF_DELETE, "\u0681 \x01 \n ^"], [DiffOperation.DIFF_INSERT, "\u0682 \x02 \\ |"]];
@@ -660,7 +633,7 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
         // Perform a trivial diff.
 
         // Null case.
-        expect([]).toStrictEqual(dmp.diff_main("", "", false));
+        expect(dmp.diff_main("", "", false)).toStrictEqual([]);
 
         // Equality.
         expect([[DiffOperation.DIFF_EQUAL, "abc"]]).toStrictEqual(dmp.diff_main("abc", "abc", false));
@@ -811,16 +784,7 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
         expect(textsTextmode).toStrictEqual(textsLinemode);
 
         // Test null inputs.
-        try
-        {
-            dmp.diff_main(null as unknown as string, null as unknown as string);
-            assert.fail("Should generates error of null inputs");
-        }
-        catch (e: unknown)
-        {
-            // Exception expected.
-            expect(e instanceof Error && e.message).toEqual("Null input. (diff_main)");
-        }
+        _expectError(() => dmp.diff_main(null as unknown as string, null as unknown as string), "Null input. (diff_main)");
     });
     //#endregion DIFF TEST FUNCTIONS
 
@@ -830,10 +794,10 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
         // Initialize the bitmasks for Bitap.
 
         // Unique.
-        expect({ a: 4, b: 2, c: 1 }).toStrictEqual(dmp["match_alphabet_"]("abc"));
+        expect(dmp["match_alphabet_"]("abc")).toStrictEqual({ a: 4, b: 2, c: 1 });
 
         // Duplicates.
-        expect({ a: 37, b: 18, c: 8 }).toStrictEqual(dmp["match_alphabet_"]("abcaba"));
+        expect(dmp["match_alphabet_"]("abcaba")).toStrictEqual({ a: 37, b: 18, c: 8 });
     });
 
     it("MATCH - Bitap", () =>
@@ -904,23 +868,14 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
         expect(4).toEqual(dmp.match_main("I am the very model of a modern major general.", " that berry ", 5));
 
         // Test null inputs.
-        try
-        {
-            dmp.match_main(null as unknown as string, null as unknown as string, 0);
-            assert.fail("Should generates error of null inputs");
-        }
-        catch (e: unknown)
-        {
-            // Exception expected.
-            expect(e instanceof Error && e.message).toEqual("Null input. (match_main)");
-        }
+        _expectError(() => dmp.match_main(null as unknown as string, null as unknown as string, 0), "Null input. (match_main)");
     });
     //#endregion MATCH TEST FUNCTIONS
 
     //#region PATCH TEST FUNCTIONS
     it("PATCH - From Text", () =>
     {
-        expect([]).toStrictEqual(dmp.patch_fromText(null as unknown as string));
+        expect(dmp.patch_fromText(null as unknown as string)).toStrictEqual([]);
 
         const strp = "@@ -21,18 +22,17 @@\n jump\n-s\n+ed\n  over \n-the\n+a\n %0Alaz\n";
         expect(strp).toEqual(dmp.patch_fromText(strp)[0].toString());
@@ -932,16 +887,7 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
         expect("@@ -0,0 +1,3 @@\n+abc\n").toEqual(dmp.patch_fromText("@@ -0,0 +1,3 @@\n+abc\n")[0].toString());
 
         // Generates error.
-        try
-        {
-            dmp.patch_fromText("Bad\nPatch\n");
-            assert.fail("Should generates error");
-        }
-        catch (e: unknown)
-        {
-            // Exception expected.
-            expect(e instanceof Error && e.message).toEqual("Invalid patch string: Bad");
-        }
+        _expectError(() => dmp.patch_fromText("Bad\nPatch\n"), "Invalid patch string: Bad");
     });
 
     it("PATCH - To Text", () =>
@@ -1030,16 +976,7 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
         expect(expectedPatch).toEqual(dmp.patch_toText(patches));
 
         // Test null inputs.
-        try
-        {
-            dmp.patch_make(null as unknown as string);
-            assert.fail("Should generates error of null inputs");
-        }
-        catch (e: unknown)
-        {
-            // Exception expected.
-            expect(e instanceof Error && e.message).toEqual("Unknown call format to patch_make");
-        }
+        _expectError(() => dmp.patch_make(null as unknown as string), "Unknown call format to patch_make");
     });
 
     it("PATCH - Split Max", () =>
@@ -1110,7 +1047,7 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
         // Null case.
         let patches = dmp.patch_make("", "");
         let results = dmp.patch_apply(patches, "Hello world.");
-        expect(["Hello world.", []]).toStrictEqual(results);
+        expect(results).toStrictEqual(["Hello world.", []]);
 
         // Exact match.
         patches = dmp.patch_make("The quick brown fox jumps over the lazy dog.", "That quick brown fox jumped over a lazy dog.");
@@ -1180,3 +1117,21 @@ describe("diff-match-patch-ts - core/DiffMatchPatch", () =>
     });
     //#endregion PATCH TEST FUNCTIONS
 });
+
+/**
+ * Bun's toThrow also accepts non-Error values with the same message.
+ */
+function _expectError(run: () => unknown, message: string)
+{
+    try
+    {
+        run();
+    }
+    catch (error)
+    {
+        expect(error).toBeInstanceOf(Error);
+        expect(error instanceof Error && error.message).toBe(message);
+        return;
+    }
+    throw new Error(`Expected an Error with message "${message}"`);
+}
