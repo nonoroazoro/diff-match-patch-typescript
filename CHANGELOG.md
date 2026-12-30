@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.4] - 2026-12-30
+
+### Changed
+
+- Use Bun for dependency management, builds and tests.
+- Replace Husky and lint-staged with Lefthook.
+
+### Fixed
+
+- Reuse the same line ID when both inputs end with a line containing only `__proto__` without a trailing newline.
+
 ## [1.1.3] - 2026-01-26
 
 ### Added
